@@ -3,13 +3,13 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>LAZT Studios | Playable campus tours</title>
-<meta name="description" content="LAZT turns your real campus into a photoreal 3D world that prospective students explore as your mascot. Gaussian-splat capture, guided tours, and anonymous analytics for admissions teams.">
-<meta name="theme-color" content="#05060a">
+<title>Lazt Studios | Playable campus tours</title>
+<meta name="description" content="Lazt Studios turns your real campus into a photoreal 3D world that prospective students explore as your mascot. Walk a real scanned courtyard in your browser.">
+<meta name="theme-color" content="#8eb5db">
 <link rel="canonical" href="https://laztstudios.com/">
 <meta property="og:type" content="website">
-<meta property="og:site_name" content="LAZT Studios">
-<meta property="og:title" content="LAZT Studios | Playable campus tours">
+<meta property="og:site_name" content="Lazt Studios">
+<meta property="og:title" content="Lazt Studios | Playable campus tours">
 <meta property="og:description" content="Your campus, scanned. Now they can play it.">
 <meta property="og:url" content="https://laztstudios.com/">
 <meta property="og:image" content="https://laztstudios.com/img/og.jpg">
@@ -17,13 +17,143 @@
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="/img/favicon.svg" type="image/svg+xml">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Space+Grotesk:wght@400;500;600;700&display=swap">
+<script type="module" src="/src/main.js"></script>
 </head>
 <body>
-<div id="root"></div>
-<noscript><p style="padding:24px;font-family:sans-serif;color:#eef2f8;background:#05060a">LAZT Studios builds playable, photoreal campus tours. Email <a style="color:#22d3ee" href="mailto:rodney@laztstudios.com">rodney@laztstudios.com</a>.</p></noscript>
-<script type="module" src="/src/main.tsx"></script>
+<a class="skip" href="#work">Skip the 3D tour</a>
+<div class="stage" aria-hidden="true"><img class="poster" src="/img/poster.jpg" alt=""><canvas id="world"></canvas></div>
+
+<header class="nav">
+  <a class="nav-logo" href="#top" aria-label="Lazt Studios, back to top"><img src="/img/logo.svg" alt="" width="62" height="45"></a>
+  <nav aria-label="Main">
+    <a href="#tour">How it works</a><a href="#work">What we make</a><a href="#faq">Questions</a>
+  </nav>
+  <a class="btn ink" href="#contact">Book a walkthrough</a>
+</header>
+
+<main id="top">
+  <section class="hero" data-stop>
+    <div class="hero-copy">
+      <h1>Your campus, scanned. <span>Now they can play it.</span></h1>
+      <p>We turn your real campus into a photoreal 3D world that prospective students explore as your mascot, on their phone.</p>
+      <div class="row">
+        <button class="btn red" type="button" data-play disabled><span data-play-label>Loading the courtyard</span></button>
+        <a class="btn white" href="#tour">See how it works</a>
+      </div>
+      <p class="fine">This is a real courtyard, captured by Lazt and running live in your browser.</p>
+    </div>
+  </section>
+
+  <div id="tour">
+    <section class="stop" data-stop><article class="card">
+      <h2>We scan your campus.</h2>
+      <p>Your signature spots, captured on foot and from the air. Every point comes from the real place, so it looks like footage and not a render.</p>
+      <ul><li>Ground and drone capture</li><li>FAA Part 107 certified pilot</li><li>Pilots start with four signature zones</li></ul>
+    </article></section>
+    <section class="stop" data-stop><article class="card">
+      <h2>We make it playable.</h2>
+      <p>The scan becomes one continuous world in Unreal Engine 5. Students follow a guided story tour or wander off on their own.</p>
+      <ul><li>Your mascot, licensed from your school</li><li>Tour stops, quests and photo mode</li><li>Your story at every stop</li></ul>
+      <p class="fine">The character here is our stand-in. Yours takes its place.</p>
+    </article></section>
+    <section class="stop" data-stop><article class="card">
+      <h2>It goes in their pocket.</h2>
+      <p>Share it in emails, on your site and at college fairs. Request Info, Visit and Apply are always one tap away.</p>
+      <ul><li>Mobile and web</li><li>Website embeds and walkthrough links</li><li>Reaches students who can’t easily visit</li></ul>
+    </article></section>
+    <section class="stop" data-stop><article class="card">
+      <h2>You see what works.</h2>
+      <p>An anonymous dashboard shows where students linger, where they drop off and what they tap, stop by stop.</p>
+      <ul><li>Funnel, dwell time and heatmaps</li><li>No names, no emails, no personal data</li><li>Insight your admissions team can act on</li></ul>
+      <p class="fine">Heatmap and times shown are sample data.</p>
+    </article></section>
+  </div>
+
+  <section class="band blue try">
+    <h2>Four letters got loose in the courtyard.</h2>
+    <div><p>Walk the scan, find all four and see what a quest feels like.</p>
+    <button class="btn red" type="button" data-play disabled><span data-play-label>Loading the courtyard</span></button></div>
+  </section>
+
+  <section class="band white" id="work">
+    <div class="offer">
+      <div><h2>Playable campus tours</h2>
+      <p>Your real campus as a photoreal world students explore as your mascot. Guided tour or free roam, with quests, photo mode and next steps built in.</p>
+      <a class="btn ink" href="#contact" data-interest="Campus tour pilot">Book a walkthrough</a></div>
+      <ul class="teams">
+        <li><h3>Admissions</h3><p>Out-of-state, international and first-generation students get a real first look.</p></li>
+        <li><h3>Orientation</h3><p>Admitted students find their hall, dining and first class before day one.</p></li>
+        <li><h3>Advancement</h3><p>Alumni and donors can walk the quad again from anywhere.</p></li>
+        <li><h3>Athletics</h3><p>Recruits explore your venues before the official visit.</p></li>
+      </ul>
+    </div>
+    <p class="fine">Features vary by pilot scope.</p>
+  </section>
+
+  <section class="capture">
+    <div class="shots">
+      <figure><img src="/img/dining-hall.webp" width="1600" height="1000" loading="lazy" alt="3D capture of a round dining hall with tall windows and ring lights"></figure>
+      <figure><img src="/img/great-room.webp" width="1600" height="1000" loading="lazy" alt="3D capture of a lounge with a white fireplace and wood panelling"></figure>
+    </div>
+    <div class="band ink"><div class="offer">
+      <h2>3D capture for any real place</h2>
+      <div><p>The pipeline behind our tours works anywhere: real estate, events, architecture and heritage. You get walkable browser links, website embeds, video flythroughs and the native splat files.</p>
+      <a class="btn white" href="#contact" data-interest="3D capture">Request a quote</a>
+      <p class="fine">Both rooms above are 3D scans, not photographs. Captured by Rodney Osumo.</p></div>
+    </div></div>
+  </section>
+
+  <section class="band white faq" id="faq">
+    <h2>What admissions teams ask first</h2>
+    <div>
+      <details open><summary>How is this different from a 360° virtual tour?</summary><p>A 360° tour is a series of fixed photos. Lazt is one continuous, photoreal 3D space that students move through freely, as your mascot, with your story built in.</p></details>
+      <details><summary>Does it replace our in-person visit?</summary><p>No. It’s built to get more students to one. Every tour points to Schedule a Visit, and quests can reward students who come see campus in person.</p></details>
+      <details><summary>What data do you collect?</summary><p>Anonymous usage analytics only: which stops hold attention, where students drop off, and how many tap Request Info, Visit or Apply. The tour doesn’t collect names, emails or other personal data.</p></details>
+      <details><summary>How much of campus do you capture?</summary><p>Pilots usually start with four signature zones, such as your main quad, chapel, academic core and athletics, and grow from there.</p></details>
+      <details><summary>Can we use our mascot?</summary><p>Yes. We build your mascot as the playable character under a license from your school, and your team approves the look.</p></details>
+      <details><summary>Where do you work?</summary><p>We’re based in Fairfield, Connecticut, and travel to campuses for capture.</p></details>
+    </div>
+  </section>
+
+  <section class="band blue contact" id="contact">
+    <div><h2>See it on your campus.</h2>
+      <p>Tell us a little about your school. We’ll show you a live demo and sketch what a pilot on your campus could look like.</p>
+      <p>Prefer email? <a href="mailto:rodney@laztstudios.com">rodney@laztstudios.com</a></p></div>
+    <form id="form" novalidate>
+      <fieldset><legend>I’m interested in</legend>
+        <label><input type="radio" name="interest" value="Campus tour pilot" checked><span>Campus tour pilot</span></label>
+        <label><input type="radio" name="interest" value="3D capture"><span>3D capture</span></label>
+        <label><input type="radio" name="interest" value="Something else"><span>Something else</span></label>
+      </fieldset>
+      <label for="f-name">Name<input id="f-name" name="name" autocomplete="name" required></label>
+      <label for="f-email">Email<input id="f-email" name="email" type="email" autocomplete="email" required></label>
+      <label for="f-org">School or company<input id="f-org" name="organization" autocomplete="organization"></label>
+      <label for="f-role">Role<input id="f-role" name="role" autocomplete="organization-title"></label>
+      <label class="wide" for="f-msg">Anything we should know?<textarea id="f-msg" name="message" rows="3"></textarea></label>
+      <input class="trap" name="_honey" tabindex="-1" autocomplete="off" aria-hidden="true">
+      <div class="wide send"><button class="btn red" type="submit">Send</button><p id="form-status" role="status"></p></div>
+    </form>
+  </section>
+</main>
+
+<footer>
+  <img src="/img/logo.svg" alt="Lazt Studios" width="220" height="160" loading="lazy">
+  <div><p>Playable campus tours and 3D capture.<br>Fairfield, Connecticut</p>
+  <p><a href="mailto:rodney@laztstudios.com">rodney@laztstudios.com</a><a href="https://www.instagram.com/lazt.studios/" rel="noopener">Instagram</a><a href="https://www.tiktok.com/@laztstudios" rel="noopener">TikTok</a></p>
+  <p class="fine">© 2026 Lazt Studios</p></div>
+</footer>
+
+<div class="phone" aria-hidden="true"><span class="notch"></span><p class="next">Next stop: the front doors</p><div class="cta"><b>Request info</b><b>Visit</b><b>Apply</b></div></div>
+<div class="tags" aria-hidden="true"><p><b>2:41</b>The terrace</p><p><b>1:58</b>Front doors</p><p><b>1:12</b>The lawn</p><p><b>0:46</b>Garden path</p></div>
+
+<div class="play" tabindex="-1" role="dialog" aria-label="Courtyard game" aria-modal="true" hidden>
+  <div class="found" role="status" aria-label="Letters found: 0 of 4"></div>
+  <button class="btn white" type="button" id="exit">Exit</button>
+  <p class="hint"></p>
+  <div class="stick" aria-hidden="true"><i></i></div>
+  <button class="jump" type="button" aria-label="Jump">Jump</button>
+  <div class="win" hidden><h2>You found all four.</h2><p>That was one courtyard. Picture it with your quad, your stories and your mascot.</p>
+    <div class="row"><button class="btn red" type="button" id="win-book">Book a walkthrough</button><button class="btn white" type="button" id="win-stay">Keep exploring</button></div></div>
+</div>
 </body>
 </html>
