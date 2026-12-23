@@ -177,6 +177,14 @@ $('.jump').addEventListener('pointerdown', (e) => { e.preventDefault(); world.in
 /* ---------- contact form ---------- */
 const form = $('#form'), status = $('#form-status');
 $$('[data-interest]').forEach((a) => a.addEventListener('click', () => { $(`input[value="${a.dataset.interest}"]`, form).checked = true; }));
+const MAIL = 'rodney@laztstudios.com';
+function report(text, after) {
+  status.textContent = text;
+  if (after === undefined) return;
+  const a = document.createElement('a');
+  a.href = `mailto:${MAIL}`; a.textContent = MAIL;
+  status.append(' ', a, after);
+}
 form.addEventListener('submit', async (e) => {
   e.preventDefault();
   const v = Object.fromEntries(new FormData(form)), btn = $('button', form);
@@ -189,16 +197,25 @@ form.addEventListener('submit', async (e) => {
   }
   if (v._honey) return;
   delete v._honey;
-  btn.disabled = true; status.textContent = 'Sending…';
+  btn.disabled = true; report('Sending…');
+  // The form service is sometimes slow: it has taken most of a minute to answer.
+  const slow = setTimeout(() => report('Still sending. This can take up to a minute, so please keep this page open.'), 8000);
+  const stop = new AbortController(), limit = setTimeout(() => stop.abort(), 90000);
   try {
-    const r = await fetch('https://formsubmit.co/ajax/rodney@laztstudios.com', {
-      method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+    const r = await fetch(`https://formsubmit.co/ajax/${MAIL}`, {
+      method: 'POST', signal: stop.signal, headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
       body: JSON.stringify({ ...v, _subject: `Lazt site: ${v.interest}${v.organization ? ` · ${v.organization}` : ''}`, _replyto: v.email, _template: 'table', _captcha: 'false' }),
     });
-    const j = await r.json().catch(() => ({}));
-    if (!r.ok || String(j.success) === 'false') throw new Error();
-    form.reset(); status.textContent = 'Thanks. Your message is on its way and we’ll reply by email.';
-  } catch { status.textContent = 'That didn’t send. Please email rodney@laztstudios.com instead.'; }
+    const ok = r.ok ? String(JSON.parse(await r.text())?.success) : 'false';
+    if (ok === 'true') { form.reset(); report('Thanks. Your message is on its way and we’ll reply by email.'); }
+    else if (ok === 'false') report('That didn’t send. Please email', ' instead.');
+    else throw new SyntaxError('unclear reply');
+  } catch (err) {
+    // A TypeError means the request failed. Anything else (timeout, unreadable reply) may still have been delivered.
+    if (err instanceof TypeError) report('That didn’t send. Please email', ' instead.');
+    else report('We couldn’t confirm that your message arrived. To be safe, please email', '.');
+  }
+  clearTimeout(slow); clearTimeout(limit);
   btn.disabled = false;
 });
 
